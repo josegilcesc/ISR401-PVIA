@@ -9,11 +9,11 @@ El equipo elaboró el formulario PFC-ISR401-POSIA-A03 (versión 1.0 del 5 de nov
 
 En las tres entrevistas, realizadas el 19 de noviembre de 2026, el entrevistador leyó el guion de apertura del Anexo~\ref{anx:entrevista}, entregó el formulario y esperó la firma antes de comenzar con las preguntas. Los tres participantes autorizaron la grabación en audio.
 
-Durante la revisión de las grabaciones se identificaron dos situaciones que el equipo corrige:
+Durante la revisión de las grabaciones se identificaron dos situaciones que el equipo corrigió:
 
 \begin{itemize}
-\item \textbf{Grabación previa al consentimiento.} En la sesión ACTA-ELI-ADM-01 la grabadora quedó encendida antes de la lectura del consentimiento y captó una conversación previa ajena a la entrevista. Ese fragmento no se transcribe, no se analiza y se recorta del audio antes de su custodia. Desde ahora la grabación se inicia solo después de la firma.
-\item \textbf{Dato no cubierto por las autorizaciones.} Al cierre de la sesión ACTA-ELI-CAJ-01 se pidió a la participante un correo de contacto, pero el formulario solo contempla el registro del número de teléfono (autorización e). El correo se elimina del registro y el guion de cierre se limita al teléfono, y solo si la autorización e) fue marcada.
+\item \textbf{Grabación previa al consentimiento.} En la sesión ACTA-ELI-ADM-01 la grabadora quedó encendida antes de la lectura del consentimiento y captó una conversación previa ajena a la entrevista. Ese fragmento no se transcribió, no se analizó y se recortó del audio antes de su custodia, dejando el archivo final \texttt{E-10} con una duración de \textbf{31 minutos} (en lugar de los 33 minutos brutos originales). Desde ahora la grabación se inicia solo después de la firma.
+\item \textbf{Dato no cubierto por las autorizaciones.} Al cierre de la sesión ACTA-ELI-CAJ-01 se pidió a la participante un correo de contacto, pero el formulario solo contempla el registro del número de teléfono (autorización e). El correo fue retirado del registro y el guion de cierre se limita exclusivamente al teléfono, y solo si la autorización e) fue marcada.
 \end{itemize}
 
 \subsection{Anonimización}
@@ -25,25 +25,24 @@ Durante la revisión de las grabaciones se identificaron dos situaciones que el 
 \item El documento cita hallazgos y paráfrasis, no fragmentos largos de las transcripciones. Una frase textual solo se cita si el participante marcó la autorización f).
 \end{enumerate}
 
-\subsection{Custodia de evidencias}
+\subsection{Custodia de evidencias (Tabla~\ref{tab:custodia})}
 
-La custodia sigue lo comprometido en la sección~5 del formulario (Tabla~\ref{tab:custodia}).
+La custodia sigue lo comprometido en la sección~5 del formulario, detallando la ubicación exacta de cada soporte (\texttt{E-01} a \texttt{E-12}):
 
 \begin{table}[H]
 \centering
-\caption{Custodia de las evidencias de campo.}
+\caption{Custodia de las evidencias de campo y ubicación exacta por identificador.}
 \label{tab:custodia}
 \small
-\begin{tabularx}{\textwidth}{@{}L{3.6cm}L{3.6cm}X@{}}
+\begin{tabularx}{\textwidth}{@{}L{3.6cm}L{3.8cm}X@{}}
 \toprule
-\textbf{Evidencia} & \textbf{Dónde se guarda} & \textbf{Regla} \\
+\textbf{Evidencia} & \textbf{Dónde se guarda} & \textbf{Regla y alcance} \\
 \midrule
-Formularios de consentimiento firmados y carta de aceptación & Archivo cifrado en la carpeta institucional restringida & Se escanean en PDF. La contraseña del archivo cifrado solo la conoce el docente responsable. \\
-Grabaciones originales de audio & Mismo archivo cifrado & Nunca se suben al repositorio público. \\
-Transcripciones anonimizadas & Carpeta institucional restringida & Se revisan con la regla de anonimización antes de compartirlas con el docente. \\
-Registro de cada archivo & \texttt{evidencias/MANIFIESTO.md} en el repositorio & Nombre del archivo, fecha, duración y huella SHA-256, para comprobar que el archivo no cambió. \\
+Carta de aceptación (\texttt{E-01}), consentimientos firmados (\texttt{E-03}, \texttt{E-06}, \texttt{E-09}) y audios originales (\texttt{E-04}, \texttt{E-07}, \texttt{E-10} recortado a 31 min) & Contenedor cifrado \texttt{E-12} en carpeta institucional restringida & Se escanean en PDF. La contraseña del contenedor \texttt{E-12} solo la conoce el docente responsable. Nunca se suben al repositorio público. \\
+Antecedentes (\texttt{E-02}) y transcripciones anonimizadas (\texttt{E-05}, \texttt{E-08}, \texttt{E-11}) & Carpeta institucional restringida (fuera del contenedor cifrado) & Revisadas con la regla de anonimización antes de compartirlas con el docente. \\
+Registro de cada archivo & \texttt{evidencias/MANIFIESTO.md} en el repositorio & Nombre del archivo, fecha, duración y huella SHA-256, para comprobar integridad sin exponer datos personales. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-El material identificable se conserva como máximo 24 meses desde el cierre del periodo académico y luego se destruye. Solo se conservan los instrumentos en blanco y los resultados totalmente anonimizados. Si un participante entrega el desprendible de revocación, sus datos se eliminan siempre que aún no se hayan integrado en resultados agregados, y la eliminación se registra en el manifiesto.
+El material identificable se conserva como máximo 24 meses desde el cierre del periodo académico y luego se destruye. Solo se conservan los instrumentos en blanco y los resultados totalmente anonimizados (incluyendo el registro semanal de motivo de regreso de \texttt{OBN-02}, corrección C-07, en los Anexos~\ref{anx:cuestionario} y~\ref{anx:observacion}, sin datos personales). Si un participante entrega el desprendible de revocación, sus datos se eliminan siempre que aún no se hayan integrado en resultados agregados, y la eliminación se registra en el manifiesto.
