@@ -1,0 +1,37 @@
+\section{Requisitos funcionales candidatos con fuente}
+\label{sec:rf-e2}
+
+Con base en la evidencia de campo (\texttt{ACTA-ELI-CAJ-01}, \texttt{CAJ-02}, \texttt{ADM-01}, \texttt{OBS-01}, \texttt{CUE-01} y \texttt{CUE-02}), se especifican veinte requisitos funcionales candidatos siguiendo la estructura verificable de ISO/IEC/IEEE 29148:2018 y patrones EARS \cite{iso29148,mavin2009}. Cada requisito indica su prioridad MoSCoW derivada de \texttt{datos/moscow.csv} y su fuente de elicitaci\'on.
+
+\begin{table}[htbp]
+\centering
+\caption{Cat\'alogo de requisitos funcionales candidatos (\texttt{RF-01} a \texttt{RF-20}).}
+\label{tab:rf-e2}
+\small
+\begin{tabular}{p{1.2cm}p{7.6cm}p{1.4cm}p{2.6cm}}
+\hline
+\textbf{ID} & \textbf{Descripci\'on verificable (plantilla EARS)} & \textbf{MoSCoW} & \textbf{Fuente} \\
+\hline
+RF-01 & El sistema deber\'a permitir ubicar productos mediante c\'odigo digitado y mostrar existencia y precio en pantalla. & Must & \texttt{CAJ-01}, \texttt{OBS-01}, \texttt{RU-01} \\
+RF-02 & El sistema deber\'a organizar el cat\'alogo por secciones f\'isicas del local (bombas, automatizaci\'on, luminarias y cables). & Must & \texttt{CAJ-01}, \texttt{OBS-01}, \texttt{RU-02} \\
+RF-03 & Cuando el vendedor ingrese un t\'ermino coloquial o ambiguo, el sistema deber\'a desplegar preguntas guiadas para precisar la opci\'on t\'ecnica. & Must & \texttt{CAJ-02}, \texttt{Q-CJ03}, \texttt{RU-04} \\
+RF-04 & Cuando se solicite asesor\'ia en bombas, el sistema deber\'a capturar par\'ametros de succi\'on, altura, distribuci\'on, consumo, volumen y HP. & Should & \texttt{CAJ-01}, \texttt{OBS-01}, \texttt{RU-05} \\
+RF-05 & El sistema deber\'a mostrar atributos t\'ecnicos del producto (modelo, HP, dimensiones y especificaciones de cat\'alogo) durante la consulta. & Must & \texttt{CAJ-02}, \texttt{Q-CJ02}, \texttt{RU-13} \\
+RF-06 & Cuando falte el calibre en una consulta de cables, el sistema deber\'a solicitar su especificaci\'on antes de confirmar el art\'iculo. & Could & \texttt{Q-CJ10}, \texttt{Q-CL09}, \texttt{RU-27} \\
+RF-07 & El sistema deber\'a sugerir productos complementarios asociados al art\'iculo seleccionado, sujetos a confirmaci\'on del vendedor. & Should & \texttt{OBS-01}, \texttt{Q-CJ07}, \texttt{Q-CL11}, \texttt{RU-09} \\
+RF-08 & El sistema deber\'a presentar productos con caracter\'isticas t\'ecnicas equivalentes cuando no exista stock del art\'iculo solicitado. & Should & \texttt{CAJ-02}, \texttt{Q-CL10}, \texttt{RU-14} \\
+RF-09 & El sistema deber\'a impedir la asignaci\'on autom\'atica de productos sustitutos sin confirmaci\'on expl\'icita del vendedor (\texttt{RE-02}). & Must & \texttt{CAJ-01}, \texttt{ADM-01}, \texttt{RU-07} \\
+RF-10 & Cuando un producto est\'e agotado, el sistema deber\'a permitir registrar un pedido en 24--48 horas con anticipo opcional del 50 \%. & Must & \texttt{ADM-01}, \texttt{Q-CJ11}, \texttt{RU-08} \\
+RF-11 & El sistema deber\'a permitir registrar ventas en mostrador seleccionando productos, cantidades y cliente. & Must & \texttt{CAJ-01}, \texttt{OBS-01}, \texttt{RU-25} \\
+RF-12 & El sistema deber\'a permitir generar e imprimir proformas en la impresora de oficina existente (\texttt{RE-04}). & Must & \texttt{CAJ-01}, \texttt{ADM-01}, \texttt{RU-11} \\
+RF-13 & El sistema deber\'a aplicar las tres listas de precios del negocio (cliente final, integrador y especial) respetando los precios sugeridos. & Must & \texttt{ADM-01}, \texttt{Q-CJ12}, \texttt{RU-17} \\
+RF-14 & El sistema deber\'a permitir consultar existencias disponibles por producto considerando rotaci\'on y unidades de despacho. & Must & \texttt{ADM-01}, \texttt{Q-AD01}, \texttt{RU-15} \\
+RF-15 & El sistema deber\'a registrar ingresos y egresos de inventario vinculados a cada operaci\'on realizada. & Must & \texttt{ADM-01}, \texttt{RU-16} \\
+RF-16 & El sistema deber\'a permitir la conciliaci\'on manual entre las existencias registradas en el servidor y el conteo f\'isico en percha. & Should & \texttt{ADM-01}, \texttt{Q-AD03}, \texttt{RU-24} \\
+RF-17 & El sistema deber\'a generar reportes de ventas por cliente y de rotaci\'on mensual para apoyar decisiones de reposici\'on. & Should & \texttt{ADM-01}, \texttt{Q-AD10}, \texttt{RU-20} \\
+RF-18 & El sistema deber\'a autenticar usuarios y restringir funciones seg\'un rol (mostrador, digitador, administraci\'on), excluyendo t\'ecnicos de campo. & Must & \texttt{ADM-01}, \texttt{RU-23} \\
+RF-19 & El sistema deber\'a ejecutar respaldos peri\'odicos de la base de datos operativa para evitar p\'erdida de informaci\'on. & Must & \texttt{ADM-01}, \texttt{RU-21} \\
+RF-20 & Cuando el m\'odulo de IA genere una recomendaci\'on, el sistema deber\'a etiquetarla como sugerencia de apoyo revisable por el personal. & Must & \texttt{Q-AD08}, \texttt{Q-CJ08}, \texttt{Q-CL08}, \texttt{RU-22} \\
+\hline
+\end{tabular}
+\end{table}
