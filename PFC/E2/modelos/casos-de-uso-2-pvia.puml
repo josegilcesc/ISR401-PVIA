@@ -1,0 +1,63 @@
+@startuml casos-de-uso-2-pvia
+' Diagrama de casos de uso de la PVIA (CU-01 a CU-10) - PFC Entrega 2
+' Exportar a PNG en PFC/E2/figuras/casos-de-uso-2-pvia.png
+left to right direction
+skinparam shadowing false
+skinparam dpi 150
+skinparam nodesep 25
+skinparam ranksep 55
+skinparam usecase {
+  BackgroundColor #EAF4EA
+  BorderColor #1B5E20
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #1B5E20
+}
+
+actor "Cajera-vendedora\ncon experiencia\n(SH-01)" as CJ
+actor "Vendedor nuevo\n(SH-04)" as VN
+actor "Personal de\nmostrador" as PM
+actor "Servicio de\ninferencia de IA" as IA <<sistema>>
+actor "Digitador de\ninventario\n(SH-05)" as DG
+actor "Gerente\n(SH-02)" as GE
+actor "Propietario\n(SH-03)" as PR
+actor "Sistema contable y de\nfacturación actual" as SC <<sistema>>
+actor "Impresora de comprobantes\ny proformas" as IM <<dispositivo>>
+
+CJ --|> PM
+VN --|> PM
+
+rectangle "Plataforma de Ventas con IA (PVIA)" {
+  usecase "CU-03\nConsultar equivalencias técnicas\ny opción de pedido" as CU03
+  usecase "CU-01\nBuscar producto" as CU01
+  usecase "CU-02\nConsultar sugerencias\nde complementos" as CU02
+  usecase "CU-04\nRegistrar venta\nen mostrador" as CU04
+  usecase "CU-05\nRegistrar proforma\nde venta" as CU05
+  usecase "CU-10\nConsultar precios\npor categoría" as CU10
+  usecase "CU-06\nGestionar catálogo técnico\ny sinónimos locales" as CU06
+  usecase "CU-07\nRegistrar ingreso de mercadería\ny controlar existencias" as CU07
+  usecase "CU-08\nConsultar reporte de\nrotación mensual" as CU08
+  usecase "CU-09\nConsultar reporte de\nventas por cliente" as CU09
+}
+
+PM -- CU01
+PM -- CU04
+PM -- CU05
+IA -- CU03
+IA -- CU02
+DG -- CU06
+DG -- CU07
+PR -- CU07
+GE -- CU08
+PR -- CU08
+PR -- CU09
+CU04 -- IM
+CU05 -- IM
+CU10 -- SC
+
+CU03 .up.> CU01 : <<extend>>
+CU02 .up.> CU04 : <<extend>>
+CU04 .right.> CU10 : <<include>>
+CU05 .right.> CU10 : <<include>>
+@enduml

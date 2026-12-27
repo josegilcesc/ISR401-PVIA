@@ -1,0 +1,34 @@
+\section{Modelo y especificaci\'on de casos de uso}
+\label{sec:cu-e2}
+
+Se seleccion\'o el diagrama UML \texttt{figuras/casos-de-uso-2-pvia.png} por ofrecer mayor granularidad (diez casos de uso, \texttt{CU-01} a \texttt{CU-10}), generalizaci\'on de actores (\emph{Cajera-vendedora con experiencia} y \emph{Vendedor nuevo} heredan de \emph{Personal de mostrador}) y representaci\'on expl\'icita de actores secundarios (\emph{Servicio de inferencia de IA}, \emph{Sistema contable y de facturaci\'on actual} e \emph{Impresora de comprobantes y proformas}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figuras/casos-de-uso-2-pvia.png}
+\caption{Diagrama de casos de uso del sistema PVIA (\texttt{CU-01} a \texttt{CU-10}).}
+\label{fig:cu-pvia}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Especificaci\'on resumida de los casos de uso (\texttt{CU-01} a \texttt{CU-10}).}
+\label{tab:cu-e2}
+\small
+\begin{tabular}{p{1.2cm}p{3.0cm}p{2.4cm}p{6.2cm}}
+\hline
+\textbf{ID} & \textbf{Nombre} & \textbf{Actores} & \textbf{Precondici\'on, flujo principal y requisitos} \\
+\hline
+CU-01 & Buscar producto & Personal de mostrador & Sesi\'on activa (\texttt{RF-18}). Busca por c\'odigo o secci\'on, muestra stock y ficha t\'ecnica (\texttt{RF-01}, \texttt{RF-02}, \texttt{RF-05}). \\
+CU-02 & Consultar sugerencias de complementos & Servicio de IA (sec.) & Extiende \texttt{CU-04}. Sugiere accesorios compatibles sujetos a confirmaci\'on humana (\texttt{RF-07}, \texttt{RF-20}). \\
+CU-03 & Consultar equivalencias t\'ecnicas y opci\'on de pedido & Servicio de IA (sec.) & Extiende \texttt{CU-01}. Muestra alternativas sin sustituci\'on autom\'atica o registra pedido 24--48 h (\texttt{RF-08}, \texttt{RF-09}, \texttt{RF-10}). \\
+CU-04 & Registrar venta en mostrador & Personal de mostrador, Impresora & Incluye \texttt{CU-10}. Registra productos, cantidades y emite comprobante (\texttt{RF-11}, \texttt{RF-12}, \texttt{RF-13}). \\
+CU-05 & Registrar proforma de venta & Personal de mostrador, Impresora & Incluye \texttt{CU-10}. Genera proforma impresa sin afectar inventario (\texttt{RF-12}, \texttt{RF-13}). \\
+CU-06 & Gestionar cat\'alogo t\'ecnico y sin\'onimos locales & Digitador de inventario & Sesi\'on con rol digitador (\texttt{RF-18}). Actualiza especificaciones y t\'erminos coloquiales (\texttt{RF-03}, \texttt{RF-05}). \\
+CU-07 & Registrar ingreso de mercader\'ia y controlar existencias & Digitador, Propietario & Sesi\'on autorizada (\texttt{RF-18}). Registra entradas y apoya conciliaci\'on f\'isica (\texttt{RF-14}, \texttt{RF-15}, \texttt{RF-16}). \\
+CU-08 & Consultar reporte de rotaci\'on mensual & Gerente, Propietario & Sesi\'on administrativa (\texttt{RF-18}). Muestra rotaci\'on y meses sin movimiento (\texttt{RF-17}). \\
+CU-09 & Consultar reporte de ventas por cliente & Propietario & Sesi\'on administrativa (\texttt{RF-18}). Consulta historial y valor facturado por cliente (\texttt{RF-17}). \\
+CU-10 & Consultar precios por categor\'ia & Sistema contable actual (sec.) & Invocado desde \texttt{CU-04} y \texttt{CU-05}. Aplica listas cliente final, integrador y especial (\texttt{RF-13}). \\
+\hline
+\end{tabular}
+\end{table}
