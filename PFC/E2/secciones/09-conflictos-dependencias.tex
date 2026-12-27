@@ -1,0 +1,35 @@
+\section{An\'alisis de conflictos y dependencias}
+\label{sec:conflictos-e2}
+
+Durante la elicitaci\'on y el an\'alisis se identificaron conflictos entre intereses de las partes interesadas y dependencias t\'ecnicas entre requisitos, los cuales fueron documentados para su gesti\'on conforme a las actividades de negociaci\'on del marco de Pohl \cite{pohl2025}.
+
+\begin{table}[htbp]
+\centering
+\caption{Conflictos detectados entre requisitos y resoluci\'on acordada.}
+\label{tab:conflictos-e2}
+\begin{tabular}{p{1.2cm}p{2.4cm}p{4.6cm}p{4.6cm}}
+\hline
+\textbf{ID} & \textbf{Involucrados} & \textbf{Descripci\'on del conflicto} & \textbf{Resoluci\'on y requisito} \\
+\hline
+CF-01 & \texttt{SH-04} vs. \texttt{SH-01}, \texttt{SH-03} & El vendedor nuevo desea sugerencias autom\'aticas continuas, mientras la cajera y el propietario rechazan la sustituci\'on autom\'atica por riesgo t\'ecnico. & La IA solo informa y sugiere equivalencias; la decisi\'on final recae en el vendedor (\texttt{RF-09}, \texttt{RF-20}, \texttt{RE-02}). \\
+CF-02 & \texttt{Q-AD08} vs. \texttt{Q-CJ08}, \texttt{Q-CL08} & Desconfianza moderada del administrador hacia la IA (3,00/5) frente a alta aceptaci\'on en cajeros (4,50/5) y clientes (3,75/5). & Incorporar supervisi\'on humana obligatoria y etiquetado expl\'icito en cada recomendaci\'on (\texttt{RF-20}). \\
+CF-03 & \texttt{RU-18}, \texttt{RU-19} vs. \texttt{EXT-02} & Necesidad de gestionar cr\'edito y correcci\'on de facturas frente a la convivencia con el sistema contable actual (\texttt{RE-01}). & Excluir cr\'edito y facturaci\'on fiscal (\emph{Won't}) del n\'ucleo inicial para no duplicar procesos contables. \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Dependencias principales entre requisitos y componentes.}
+\label{tab:dependencias-e2}
+\begin{tabular}{p{2.2cm}p{2.4cm}p{8.2cm}}
+\hline
+\textbf{Requisito base} & \textbf{Depende de} & \textbf{Justificaci\'on t\'ecnica / operativa} \\
+\hline
+RF-07, RF-08 & RF-05, RF-14 & La sugerencia de complementos y equivalencias requiere atributos t\'ecnicos actualizados y estado de existencias. \\
+RF-11, RF-12 & RF-13, RF-18 & El registro de ventas y proformas exige listas de precios vigentes y control de acceso por rol. \\
+RF-17 & RF-11, RF-15 & Los reportes de ventas por cliente y rotaci\'on dependen del registro consistente de ventas y movimientos de inventario. \\
+RF-20 & RF-05, RF-09 & El m\'odulo de IA no puede recomendar si no dispone de ficha t\'ecnica estructurada ni de la restricci\'on de revisi\'on humana. \\
+\hline
+\end{tabular}
+\end{table}
