@@ -1,18 +1,23 @@
 % =====================================================================
 % PFC - Entrega 2 (TA-PFC-02)
 % Ingeniería de Requerimientos (ISR-401) - UTEQ
-% Compilación: ver README.md en PFC/E2/
+% Compilación: pdflatex -> biber -> pdflatex -> pdflatex
 % =====================================================================
-\documentclass[12pt,a4paper]{article}
+\documentclass[11pt,a4paper]{article}
 
 % ---------- Idioma y codificación ----------
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
 \usepackage{lmodern}
+\usepackage{csquotes}
+
+% ---------- Bibliografía (biber + estilo IEEE) ----------
+\usepackage[backend=biber,style=ieee]{biblatex}
+\addbibresource{referencias.bib}
 
 % ---------- Página ----------
-\usepackage[margin=2.5cm]{geometry}
+\usepackage[margin=2.2cm]{geometry}
 \usepackage{setspace}
 \onehalfspacing
 \usepackage{fancyhdr}
@@ -32,6 +37,7 @@
 \usepackage{multirow}
 \usepackage[table]{xcolor}
 \usepackage{float}
+\usepackage{placeins}
 \usepackage{caption}
 \usepackage{enumitem}
 
@@ -42,16 +48,15 @@
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcommand{\sistema}{Plataforma de Ventas con Módulo de Recomendación basado en Inteligencia Artificial}
 \newcommand{\sistemacorto}{PVIA}
-% La identidad del establecimiento se reserva por el compromiso de anonimato
-% asumido en el consentimiento informado; la carta consta en el manifiesto.
 \newcommand{\organizacion}{el establecimiento cliente}
 
-% ---------- Símbolos (casillas de los cuestionarios) ----------
+% ---------- Símbolos y diagramas ----------
 \usepackage{amssymb}
-
-% ---------- Diagramas ----------
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta,shapes.geometric,fit,calc}
+
+% ---------- Evitar desbordes en nombres de archivo largos ----------
+\sloppy
 
 % ---------- Datos de portada ----------
 \title{\textbf{Proyecto Fin de Curso -- Entrega 2}\\[0.3em]
@@ -80,22 +85,41 @@
 	
 	% ---------- Cuerpo del documento ----------
 	\input{secciones/01-ficha-vision-e2}
+	\FloatBarrier
 	\input{secciones/05-observacion-obs01}
+	\FloatBarrier
 	\input{secciones/06-respuestas-abiertas}
+	\FloatBarrier
 	\input{secciones/07-priorizacion-moscow}
+	\FloatBarrier
 	\input{secciones/08-requisitos-funcionales}
+	\FloatBarrier
 	\input{secciones/09-conflictos-dependencias}
+	\FloatBarrier
 	\input{secciones/10-casos-de-uso}
+	\FloatBarrier
 	\input{secciones/conclusiones/conclusiones-e2}
+	\FloatBarrier
 	
-	% ---------- Referencias ----------
-	\bibliographystyle{IEEEtran}
-	\bibliography{referencias}
+	% ---------- Referencias (biber) ----------
+	\printbibliography[title={Referencias}]
 	
 	% ---------- Anexos ----------
 	\appendix
 	\section{Evidencias y archivos fuente}
 	\label{sec:anexo-evidencias}
-	Los datos tabulados en formato CSV (\texttt{cuestionario\_cajeros.csv}, \texttt{cuestionario\_administrador.csv}, \texttt{cuestionario\_clientes.csv}, \texttt{codificacion\_abiertas.csv} y \texttt{moscow.csv}) se encuentran en la carpeta \texttt{datos/} del repositorio. Las evidencias digitales de respaldo (\texttt{Cuestionario\_ejecutado.pdf} y \texttt{PVIA PFC-E1 GUIA OBSERVACION v2.pdf}) se custodian en \texttt{evidencias/}.
+	Los datos tabulados en formato CSV se encuentran en la carpeta \texttt{datos/} del repositorio:
+	\begin{itemize}
+		\item \texttt{cuestionario\_cajeros.csv}
+		\item \texttt{cuestionario\_administrador.csv}
+		\item \texttt{cuestionario\_clientes.csv}
+		\item \texttt{codificacion\_abiertas.csv}
+		\item \texttt{moscow.csv}
+	\end{itemize}
+	Las evidencias digitales de respaldo se custodian en \texttt{evidencias/}:
+	\begin{itemize}
+		\item \texttt{Extracto del cuestionario ejecutado.pdf}
+		\item \texttt{Extracto de la guia de observacion.pdf}
+	\end{itemize}
 	
 \end{document}
